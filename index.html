@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kars Cafe | Sipariş Sistemi</title>
+</head>
+<body>
+  <header class="ust-bilgi">
+    <div class="kap ust-ic">
+      <div class="marka">
+        <h1>Kars Cafe</h1>
+        <span>Alanya Sahil Sipariş Sistemi</span>
+      </div>
+      <nav class="sekmeler" aria-label="Ana sekmeler">
+        <button type="button" id="sekme-musteri-btn" class="sekme-btn secili">Müşteri</button>
+        <button type="button" id="sekme-yonetim-btn" class="sekme-btn">Yönetim</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kap ana-icerik">
+    <!-- MUSTERI SEKMESI -->
+    <section id="sekme-musteri" class="sekme-bolum">
+      <div class="filtre-kutu">
+        <div id="kategori-butonlari" class="kategori-satiri"></div>
+
+        <form id="arama-formu" class="arama-satiri">
+          <label for="arama-girdisi">Menüde ara</label>
+          <input type="search" id="arama-girdisi" placeholder="Ürün adı veya açıklama..." />
+          <button type="submit" id="ara-btn">Ara</button>
+        </form>
+
+        <div class="secenek-satiri">
+          <label class="onay-etiket">
+            <input type="checkbox" id="filtre-vejetaryen" />
+            <span>Yalnızca vejetaryen</span>
+          </label>
+          <label class="onay-etiket">
+            <input type="checkbox" id="filtre-stokta" />
+            <span>Yalnızca stokta olanlar</span>
+          </label>
+          <div class="siralama-grubu">
+            <button type="button" id="sirala-artan-btn" class="kucuk-btn">Fiyat Artan</button>
+            <button type="button" id="sirala-azalan-btn" class="kucuk-btn">Fiyat Azalan</button>
+            <button type="button" id="filtre-sifirla-btn" class="kucuk-btn ikincil">Temizle</button>
+          </div>
+        </div>
+
+        <div class="bilgi-seridi">
+          <p id="istek-yolu-bilgi" class="istek-yolu">İstek: /api/urunler</p>
+          <p id="doviz-bilgi" class="doviz-durum"></p>
+        </div>
+      </div>
+
+      <div class="musteri-duzen">
+        <div>
+          <div id="menu-durum" class="durum-kutusu gizli"></div>
+          <div id="urun-listesi" class="urun-izgara"></div>
+        </div>
+
+        <aside class="yan-panel">
+          <div class="kart">
+            <h2>Sipariş Sepeti</h2>
+            <div id="sepet-listesi" class="sepet-icerik"></div>
+            <div class="sepet-alt">
+              <p class="sepet-toplam">Tahmini Toplam: <strong id="sepet-toplam-tutar">0 TL</strong></p>
+              <p class="bilgi-notu">Kesin tutar sipariş onayında gösterilir.</p>
+            </div>
+
+            <form id="siparis-formu" class="form-yigin">
+              <label for="masa-no-girdisi">Masa Numarası (1 - 30)</label>
+              <input type="number" id="masa-no-girdisi" min="1" max="30" required placeholder="Örn: 5" />
+              <button type="submit" id="siparis-gonder-btn" class="ana-btn">Siparişi gönder</button>
+            </form>
+
+            <div id="siparis-sonuc" class="sonuc-alani"></div>
+          </div>
+
+          <div class="kart">
+            <h2>Siparişimi Takip Et</h2>
+            <form id="takip-formu" class="form-yigin">
+              <label for="takip-no-girdisi">Sipariş Numarası</label>
+              <input type="number" id="takip-no-girdisi" min="1" required placeholder="Sipariş no" />
+              <button type="submit" id="takip-sorgula-btn" class="ana-btn">Sorgula</button>
+            </form>
+            <div id="takip-durum" class="durum-kutusu gizli"></div>
+            <div id="takip-sonuc" class="sonuc-alani"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- YONETIM SEKMESI -->
+    <section id="sekme-yonetim" class="sekme-bolum gizli">
+      <div class="kart">
+        <h2>Menü İstatistikleri</h2>
+        <div id="istatistik-durum" class="durum-kutusu gizli"></div>
+        <div id="istatistik-kartlari" class="istatistik-izgara"></div>
+      </div>
+
+      <div class="yonetim-duzen">
+        <div class="kart">
+          <h2 id="urun-form-baslik">Yeni Ürün Ekle</h2>
+          <div id="urun-form-hatalar" class="sonuc-alani"></div>
+          <form id="urun-formu" class="form-yigin">
+            <label for="urun-ad">Ürün Adı</label>
+            <input type="text" id="urun-ad" required />
+
+            <label for="urun-kategori">Kategori</label>
+            <select id="urun-kategori" required></select>
+
+            <label for="urun-fiyat">Fiyat (TL)</label>
+            <input type="number" id="urun-fiyat" min="1" max="2000" required />
+
+            <label for="urun-aciklama">Açıklama</label>
+            <textarea id="urun-aciklama" rows="2" maxlength="200"></textarea>
+
+            <label class="onay-etiket">
+              <input type="checkbox" id="urun-vejetaryen" />
+              <span>Vejetaryen</span>
+            </label>
+
+            <label class="onay-etiket">
+              <input type="checkbox" id="urun-stokta" checked />
+              <span>Stokta var</span>
+            </label>
+
+            <div class="buton-yan">
+              <button type="submit" id="urun-kaydet-btn" class="ana-btn">Ekle</button>
+              <button type="button" id="urun-vazgec-btn" class="kucuk-btn ikincil gizli">Vazgeç</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="kart">
+          <h2>Ürün Listesi</h2>
+          <div id="yonetim-urun-durum" class="durum-kutusu gizli"></div>
+          <div id="yonetim-urun-listesi" class="yonetim-liste"></div>
+        </div>
+      </div>
+
+      <div class="kart">
+        <div class="panel-ust">
+          <h2>Gelen Siparişler</h2>
+          <div class="durum-filtre-satiri">
+            <button type="button" class="kucuk-btn siparis-filtre-btn secili" data-durum="">Tümü</button>
+            <button type="button" class="kucuk-btn siparis-filtre-btn" data-durum="hazirlaniyor">Hazırlanıyor</button>
+            <button type="button" class="kucuk-btn siparis-filtre-btn" data-durum="hazir">Hazır</button>
+            <button type="button" class="kucuk-btn siparis-filtre-btn" data-durum="teslim-edildi">Teslim edildi</button>
+            <button type="button" id="siparis-yenile-btn" class="kucuk-btn ikincil">Yenile</button>
+          </div>
+        </div>
+        <div id="yonetim-siparis-durum" class="durum-kutusu gizli"></div>
+        <div id="yonetim-siparis-listesi" class="siparis-izgara"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kap">
+      <p>BPR103 Ödev 2 | Serhat Mazak | 260053019</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
