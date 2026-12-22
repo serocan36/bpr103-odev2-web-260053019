@@ -1,0 +1,15 @@
+{
+  "name": "bpr103-odev2-web-260053019",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "vite": "^6.0.0"
+  }
+}
